@@ -1,0 +1,63 @@
+
+<app-listado-generico [listado]="peliculas">
+<ng-container contenido>
+
+  <div class="peliculas-contendor">
+    @for (pelicula of peliculas; track $index) {
+      <div class="pelicula-contendor">
+        <a>
+          @if (pelicula.poster) {
+            <img [src]="pelicula.poster" width="169" height="250">
+          }@else {
+            <img src="default.png" width="169" height="250">
+          }
+        </a>
+        <p>
+          <a>{{pelicula.titulo}}</a>
+        </p>
+        <div>
+          <a mat-flat-button class="primary">Editar</a>
+          <button mat-flat-button class="warn">Borrar</button>
+        </div>
+      </div>
+    }
+  </div>
+
+</ng-container>
+</app-listado-generico>
+
+<!-- <button (click)="agregarPelicula()">Clickeame</button> -->
+
+<!-- <app-listado-generico [listado]="peliculas">
+
+  <ng-container vacio>
+    <span style="color: red;">No hay películas para ti</span>
+  </ng-container>
+
+<ng-container contenido>
+  @for (pelicula of peliculas; track $index) {
+<div class="contenedor-pelicula">
+  <div style="display: flex;flex-direction: row;gap: 10px;">
+    <div>
+      @if (pelicula.poster) {
+      <img [src]="pelicula.poster" width="169" height="250">
+       }@else {
+      <img src="default.png" width="169" height="250">
+       }
+    </div>
+    <div>
+      <p>nombre : {{pelicula.titulo }}</p>
+      <p>fecha de lanzamiento : {{pelicula.fechaLanzamiento | date:"dd-MMMM-YYYY"}}</p>
+      <p>precio: {{pelicula.precio | currency}}</p>
+      <button mat-flat-button (click)="remover(pelicula)">Remover 
+        <mat-icon fontSet="material-symbols-outlined">delete</mat-icon>
+      </button>
+    </div>
+
+  </div>
+  
+</div>
+}
+</ng-container>
+</app-listado-generico> -->
+

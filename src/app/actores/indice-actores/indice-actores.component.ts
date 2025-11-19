@@ -1,0 +1,17 @@
+import { Component, inject } from '@angular/core';
+import { SERVICIO_CRUD_TOKEN } from '../../compartidos/componentes/proveedores/proveedores';
+import { IndiceEntidadComponent } from "../../compartidos/componentes/indice-entidad/indice-entidad.component";
+import { ActoresService } from '../actores.service';
+
+@Component({
+  selector: 'app-indice-actores',
+  imports: [IndiceEntidadComponent],
+  templateUrl: './indice-actores.component.html',
+  styleUrl: './indice-actores.component.css',
+   providers:[
+      {provide:SERVICIO_CRUD_TOKEN,useClass:ActoresService}
+    ]
+})
+export class IndiceActoresComponent {
+
+}
